@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生活效率工具箱 - 密码生成器</title>
+    <title>鐢熸椿鏁堢巼宸ュ叿绠?- 瀵嗙爜鐢熸垚鍣?/title>
     <style>
         * {
             margin: 0;
@@ -258,14 +258,14 @@
 </head>
 <body>
     <div class="container">
-        <h1>生活效率工具箱 - 密码生成器</h1>
+        <h1>鐢熸椿鏁堢巼宸ュ叿绠?- 瀵嗙爜鐢熸垚鍣?/h1>
         
         <div class="main-content">
-            <!-- 控制面板 -->
+            <!-- 鎺у埗闈㈡澘 -->
             <div class="control-panel">
                 <div class="slider-container">
                     <label>
-                        <span>密码长度</span>
+                        <span>瀵嗙爜闀垮害</span>
                         <span id="length-display">12</span>
                     </label>
                     <input type="range" id="length-slider" min="4" max="32" value="12">
@@ -274,33 +274,33 @@
                 <div class="char-options">
                     <label class="char-option">
                         <input type="checkbox" id="uppercase" checked>
-                        <span>大写字母 (A-Z)</span>
+                        <span>澶у啓瀛楁瘝 (A-Z)</span>
                     </label>
                     <label class="char-option">
                         <input type="checkbox" id="lowercase" checked>
-                        <span>小写字母 (a-z)</span>
+                        <span>灏忓啓瀛楁瘝 (a-z)</span>
                     </label>
                     <label class="char-option">
                         <input type="checkbox" id="numbers" checked>
-                        <span>数字 (0-9)</span>
+                        <span>鏁板瓧 (0-9)</span>
                     </label>
                     <label class="char-option">
                         <input type="checkbox" id="symbols" checked>
-                        <span>符号 (!@#$%^&*()_+-=[]{}|;:,.<>?)</span>
+                        <span>绗﹀彿 (!@#$%^&*()_+-=[]{}|;:,.<>?)</span>
                     </label>
                 </div>
 
                 <div class="buttons">
-                    <button class="btn-primary" id="generate-btn">生成密码</button>
-                    <button class="btn-secondary" id="copy-btn">复制密码</button>
+                    <button class="btn-primary" id="generate-btn">鐢熸垚瀵嗙爜</button>
+                    <button class="btn-secondary" id="copy-btn">澶嶅埗瀵嗙爜</button>
                 </div>
             </div>
 
-            <!-- 结果显示区域 -->
+            <!-- 缁撴灉鏄剧ず鍖哄煙 -->
             <div class="result-panel">
-                <div class="result-title">生成的密码</div>
+                <div class="result-title">鐢熸垚鐨勫瘑鐮?/div>
                 <div class="password-display">
-                    <span id="password-output" class="password-text">●●●●●●●●●●●●</span>
+                    <span id="password-output" class="password-text">鈼忊棌鈼忊棌鈼忊棌鈼忊棌鈼忊棌鈼忊棌</span>
                     <svg class="eye-icon" id="eye-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
@@ -309,14 +309,14 @@
             </div>
         </div>
 
-        <div class="footer-hint">提示：至少选择一种字符类型，点击"生成密码"获取新密码</div>
+        <div class="footer-hint">鎻愮ず锛氳嚦灏戦€夋嫨涓€绉嶅瓧绗︾被鍨嬶紝鐐瑰嚮"鐢熸垚瀵嗙爜"鑾峰彇鏂板瘑鐮?/div>
     </div>
 
-    <!-- 复制提示 -->
-    <div class="copy-hint" id="copy-hint">已复制！</div>
+    <!-- 澶嶅埗鎻愮ず -->
+    <div class="copy-hint" id="copy-hint">宸插鍒讹紒</div>
 
     <script>
-        // 字符集定义
+        // 瀛楃闆嗗畾涔?
         const CHAR_SETS = {
             uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
             lowercase: 'abcdefghijklmnopqrstuvwxyz',
@@ -324,7 +324,7 @@
             symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
         };
 
-        // DOM元素引用
+        // DOM鍏冪礌寮曠敤
         const lengthSlider = document.getElementById('length-slider');
         const lengthDisplay = document.getElementById('length-display');
         const uppercaseCheckbox = document.getElementById('uppercase');
@@ -337,16 +337,16 @@
         const eyeToggle = document.getElementById('eye-toggle');
         const copyHint = document.getElementById('copy-hint');
 
-        // 状态变量
+        // 鐘舵€佸彉閲?
         let currentPassword = '';
         let isPasswordVisible = false;
 
-        // 更新长度显示
+        // 鏇存柊闀垮害鏄剧ず
         lengthSlider.addEventListener('input', () => {
             lengthDisplay.textContent = lengthSlider.value;
         });
 
-        // Fisher-Yates洗牌算法
+        // Fisher-Yates娲楃墝绠楁硶
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -355,81 +355,81 @@
             return array;
         }
 
-        // 生成密码
+        // 鐢熸垚瀵嗙爜
         function generatePassword() {
             const length = parseInt(lengthSlider.value);
             
-            // 获取选中的字符集
+            // 鑾峰彇閫変腑鐨勫瓧绗﹂泦
             const selectedSets = [];
             if (uppercaseCheckbox.checked) selectedSets.push(CHAR_SETS.uppercase);
             if (lowercaseCheckbox.checked) selectedSets.push(CHAR_SETS.lowercase);
             if (numbersCheckbox.checked) selectedSets.push(CHAR_SETS.numbers);
             if (symbolsCheckbox.checked) selectedSets.push(CHAR_SETS.symbols);
 
-            // 检查是否至少选中一种字符类型
+            // 妫€鏌ユ槸鍚﹁嚦灏戦€変腑涓€绉嶅瓧绗︾被鍨?
             if (selectedSets.length === 0) {
-                alert('请至少选择一种字符类型');
+                alert('璇疯嚦灏戦€夋嫨涓€绉嶅瓧绗︾被鍨?);
                 return;
             }
 
-            // 组合所有选中的字符
+            // 缁勫悎鎵€鏈夐€変腑鐨勫瓧绗?
             let allChars = selectedSets.join('');
             
-            // 创建密码数组
+            // 鍒涘缓瀵嗙爜鏁扮粍
             const passwordArray = [];
             
-            // 确保每种选中类型至少出现一次
+            // 纭繚姣忕閫変腑绫诲瀷鑷冲皯鍑虹幇涓€娆?
             selectedSets.forEach(set => {
                 const randomIndex = Math.floor(Math.random() * set.length);
                 passwordArray.push(set[randomIndex]);
             });
             
-            // 填充剩余位置
+            // 濉厖鍓╀綑浣嶇疆
             for (let i = selectedSets.length; i < length; i++) {
                 const randomIndex = Math.floor(Math.random() * allChars.length);
                 passwordArray.push(allChars[randomIndex]);
             }
             
-            // 打乱顺序
+            // 鎵撲贡椤哄簭
             const shuffledPassword = shuffleArray(passwordArray).join('');
             
-            // 更新密码并显示（默认隐藏）
+            // 鏇存柊瀵嗙爜骞舵樉绀猴紙榛樿闅愯棌锛?
             currentPassword = shuffledPassword;
             isPasswordVisible = false;
             updatePasswordDisplay();
         }
 
-        // 更新密码显示
+        // 鏇存柊瀵嗙爜鏄剧ず
         function updatePasswordDisplay() {
             if (isPasswordVisible) {
                 passwordOutput.textContent = currentPassword;
             } else {
-                passwordOutput.textContent = '●'.repeat(currentPassword.length);
+                passwordOutput.textContent = '鈼?.repeat(currentPassword.length);
             }
         }
 
-        // 切换密码可见性
+        // 鍒囨崲瀵嗙爜鍙鎬?
         function togglePasswordVisibility() {
             isPasswordVisible = !isPasswordVisible;
             updatePasswordDisplay();
         }
 
-        // 复制密码到剪贴板
+        // 澶嶅埗瀵嗙爜鍒板壀璐存澘
         async function copyPassword() {
             if (!currentPassword) {
-                alert('请先生成密码');
+                alert('璇峰厛鐢熸垚瀵嗙爜');
                 return;
             }
 
             try {
                 await navigator.clipboard.writeText(currentPassword);
-                // 显示复制成功提示
+                // 鏄剧ず澶嶅埗鎴愬姛鎻愮ず
                 copyHint.classList.add('show');
                 setTimeout(() => {
                     copyHint.classList.remove('show');
                 }, 2000);
             } catch (err) {
-                // 降级方案：创建临时输入框
+                // 闄嶇骇鏂规锛氬垱寤轰复鏃惰緭鍏ユ
                 const tempInput = document.createElement('input');
                 tempInput.value = currentPassword;
                 document.body.appendChild(tempInput);
@@ -444,12 +444,12 @@
             }
         }
 
-        // 绑定事件
+        // 缁戝畾浜嬩欢
         generateBtn.addEventListener('click', generatePassword);
         copyBtn.addEventListener('click', copyPassword);
         eyeToggle.addEventListener('click', togglePasswordVisibility);
 
-        // 页面加载时自动生成默认密码
+        // 椤甸潰鍔犺浇鏃惰嚜鍔ㄧ敓鎴愰粯璁ゅ瘑鐮?
         window.addEventListener('DOMContentLoaded', generatePassword);
     </script>
 </body>
