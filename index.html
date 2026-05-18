@@ -3,14 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鐢熸椿鏁堢巼宸ュ叿绠?- 瀵嗙爜鐢熸垚鍣?/title>
+    <title>Password Generator Tool</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,7 +15,6 @@
             align-items: center;
             padding: 20px;
         }
-
         .container {
             background: #ffffff;
             border-radius: 20px;
@@ -29,7 +23,6 @@
             max-width: 600px;
             width: 100%;
         }
-
         h1 {
             text-align: center;
             color: #333;
@@ -37,270 +30,103 @@
             font-size: 1.8rem;
             font-weight: 600;
         }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        @media (max-width: 600px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .container {
-                padding: 25px;
-            }
-
-            h1 {
-                font-size: 1.4rem;
-            }
-        }
-
-        .control-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .slider-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .slider-container label {
-            font-weight: 500;
-            color: #555;
-            display: flex;
-            justify-content: space-between;
-        }
-
+        .main-content { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 600px) { .main-content { grid-template-columns: 1fr; } }
+        .control-panel { display: flex; flex-direction: column; gap: 20px; }
+        .slider-container { display: flex; flex-direction: column; gap: 10px; }
+        .slider-container label { font-weight: 500; color: #555; display: flex; justify-content: space-between; }
         .slider-container input[type="range"] {
-            width: 100%;
-            height: 6px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: #e0e0e0;
-            border-radius: 3px;
-            outline: none;
+            width: 100%; height: 6px;
+            -webkit-appearance: none; appearance: none;
+            background: #e0e0e0; border-radius: 3px;
         }
-
         .slider-container input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
+            -webkit-appearance: none; appearance: none;
+            width: 20px; height: 20px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            cursor: pointer;
+            border-radius: 50%; cursor: pointer;
             box-shadow: 0 2px 6px rgba(102, 126, 234, 0.5);
         }
-
-        .slider-container input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.5);
-        }
-
-        .char-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
+        .char-options { display: flex; flex-direction: column; gap: 12px; }
         .char-option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            padding: 10px;
-            border-radius: 8px;
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; padding: 10px; border-radius: 8px;
             transition: background-color 0.2s ease;
         }
-
-        .char-option:hover {
-            background-color: #f5f5f5;
-        }
-
-        .char-option input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: #667eea;
-        }
-
-        .char-option span {
-            font-size: 0.95rem;
-            color: #444;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 10px;
-        }
-
+        .char-option:hover { background-color: #f5f5f5; }
+        .char-option input[type="checkbox"] { width: 18px; height: 18px; accent-color: #667eea; }
+        .char-option span { font-size: 0.95rem; color: #444; }
+        .buttons { display: flex; gap: 12px; margin-top: 10px; }
         button {
-            flex: 1;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            flex: 1; padding: 12px 20px;
+            border: none; border-radius: 10px;
+            font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s ease;
         }
-
         .btn-primary {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            color: white; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
         }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-        }
-
-        .btn-secondary {
-            background: #e0e0e0;
-            color: #555;
-        }
-
-        .btn-secondary:hover {
-            background: #d0d0d0;
-        }
-
-        .result-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .result-title {
-            font-weight: 500;
-            color: #555;
-        }
-
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+        .btn-secondary { background: #e0e0e0; color: #555; }
+        .btn-secondary:hover { background: #d0d0d0; }
+        .result-panel { display: flex; flex-direction: column; gap: 20px; }
+        .result-title { font-weight: 500; color: #555; }
         .password-display {
-            position: relative;
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 20px;
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative; background: #f8f9fa;
+            border-radius: 12px; padding: 20px;
+            min-height: 60px; display: flex; align-items: center; justify-content: center;
         }
-
         .password-text {
-            font-size: 1.3rem;
-            font-family: 'Courier New', Courier, monospace;
-            letter-spacing: 2px;
-            color: #333;
-            word-break: break-all;
-            text-align: center;
-            max-width: 100%;
+            font-size: 1.3rem; font-family: 'Courier New', monospace;
+            letter-spacing: 2px; color: #333;
+            word-break: break-all; text-align: center; max-width: 100%;
         }
-
         .eye-icon {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
-            opacity: 0.6;
-            transition: opacity 0.2s ease;
+            position: absolute; right: 15px; top: 50%;
+            transform: translateY(-50%); width: 24px; height: 24px;
+            cursor: pointer; opacity: 0.6; transition: opacity 0.2s ease;
         }
-
-        .eye-icon:hover {
-            opacity: 1;
-        }
-
+        .eye-icon:hover { opacity: 1; }
         .copy-hint {
-            position: fixed;
-            top: 50%;
-            left: 50%;
+            position: fixed; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8); color: white;
+            padding: 12px 24px; border-radius: 8px;
+            font-size: 1rem; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; z-index: 1000;
         }
-
-        .copy-hint.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
+        .copy-hint.show { opacity: 1; visibility: visible; }
         .footer-hint {
-            text-align: center;
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            color: #888;
-            font-size: 0.85rem;
+            text-align: center; margin-top: 25px; padding-top: 20px;
+            border-top: 1px solid #eee; color: #888; font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>鐢熸椿鏁堢巼宸ュ叿绠?- 瀵嗙爜鐢熸垚鍣?/h1>
-        
+        <h1>Password Generator</h1>
         <div class="main-content">
-            <!-- 鎺у埗闈㈡澘 -->
             <div class="control-panel">
                 <div class="slider-container">
-                    <label>
-                        <span>瀵嗙爜闀垮害</span>
-                        <span id="length-display">12</span>
-                    </label>
+                    <label><span>Password Length</span><span id="length-display">12</span></label>
                     <input type="range" id="length-slider" min="4" max="32" value="12">
                 </div>
-
                 <div class="char-options">
-                    <label class="char-option">
-                        <input type="checkbox" id="uppercase" checked>
-                        <span>澶у啓瀛楁瘝 (A-Z)</span>
-                    </label>
-                    <label class="char-option">
-                        <input type="checkbox" id="lowercase" checked>
-                        <span>灏忓啓瀛楁瘝 (a-z)</span>
-                    </label>
-                    <label class="char-option">
-                        <input type="checkbox" id="numbers" checked>
-                        <span>鏁板瓧 (0-9)</span>
-                    </label>
-                    <label class="char-option">
-                        <input type="checkbox" id="symbols" checked>
-                        <span>绗﹀彿 (!@#$%^&*()_+-=[]{}|;:,.<>?)</span>
-                    </label>
+                    <label class="char-option"><input type="checkbox" id="uppercase" checked><span>Uppercase (A-Z)</span></label>
+                    <label class="char-option"><input type="checkbox" id="lowercase" checked><span>Lowercase (a-z)</span></label>
+                    <label class="char-option"><input type="checkbox" id="numbers" checked><span>Numbers (0-9)</span></label>
+                    <label class="char-option"><input type="checkbox" id="symbols" checked><span>Symbols (!@#$%^&*())</span></label>
                 </div>
-
                 <div class="buttons">
-                    <button class="btn-primary" id="generate-btn">鐢熸垚瀵嗙爜</button>
-                    <button class="btn-secondary" id="copy-btn">澶嶅埗瀵嗙爜</button>
+                    <button class="btn-primary" id="generate-btn">Generate</button>
+                    <button class="btn-secondary" id="copy-btn">Copy</button>
                 </div>
             </div>
-
-            <!-- 缁撴灉鏄剧ず鍖哄煙 -->
             <div class="result-panel">
-                <div class="result-title">鐢熸垚鐨勫瘑鐮?/div>
+                <div class="result-title">Generated Password</div>
                 <div class="password-display">
-                    <span id="password-output" class="password-text">鈼忊棌鈼忊棌鈼忊棌鈼忊棌鈼忊棌鈼忊棌</span>
+                    <span id="password-output" class="password-text">************</span>
                     <svg class="eye-icon" id="eye-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
@@ -308,23 +134,16 @@
                 </div>
             </div>
         </div>
-
-        <div class="footer-hint">鎻愮ず锛氳嚦灏戦€夋嫨涓€绉嶅瓧绗︾被鍨嬶紝鐐瑰嚮"鐢熸垚瀵嗙爜"鑾峰彇鏂板瘑鐮?/div>
+        <div class="footer-hint">Tip: Select at least one character type</div>
     </div>
-
-    <!-- 澶嶅埗鎻愮ず -->
-    <div class="copy-hint" id="copy-hint">宸插鍒讹紒</div>
-
+    <div class="copy-hint" id="copy-hint">Copied!</div>
     <script>
-        // 瀛楃闆嗗畾涔?
         const CHAR_SETS = {
             uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
             lowercase: 'abcdefghijklmnopqrstuvwxyz',
             numbers: '0123456789',
             symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
         };
-
-        // DOM鍏冪礌寮曠敤
         const lengthSlider = document.getElementById('length-slider');
         const lengthDisplay = document.getElementById('length-display');
         const uppercaseCheckbox = document.getElementById('uppercase');
@@ -336,17 +155,9 @@
         const passwordOutput = document.getElementById('password-output');
         const eyeToggle = document.getElementById('eye-toggle');
         const copyHint = document.getElementById('copy-hint');
-
-        // 鐘舵€佸彉閲?
         let currentPassword = '';
         let isPasswordVisible = false;
-
-        // 鏇存柊闀垮害鏄剧ず
-        lengthSlider.addEventListener('input', () => {
-            lengthDisplay.textContent = lengthSlider.value;
-        });
-
-        // Fisher-Yates娲楃墝绠楁硶
+        lengthSlider.addEventListener('input', () => { lengthDisplay.textContent = lengthSlider.value; });
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -354,102 +165,46 @@
             }
             return array;
         }
-
-        // 鐢熸垚瀵嗙爜
         function generatePassword() {
             const length = parseInt(lengthSlider.value);
-            
-            // 鑾峰彇閫変腑鐨勫瓧绗﹂泦
             const selectedSets = [];
             if (uppercaseCheckbox.checked) selectedSets.push(CHAR_SETS.uppercase);
             if (lowercaseCheckbox.checked) selectedSets.push(CHAR_SETS.lowercase);
             if (numbersCheckbox.checked) selectedSets.push(CHAR_SETS.numbers);
             if (symbolsCheckbox.checked) selectedSets.push(CHAR_SETS.symbols);
-
-            // 妫€鏌ユ槸鍚﹁嚦灏戦€変腑涓€绉嶅瓧绗︾被鍨?
-            if (selectedSets.length === 0) {
-                alert('璇疯嚦灏戦€夋嫨涓€绉嶅瓧绗︾被鍨?);
-                return;
-            }
-
-            // 缁勫悎鎵€鏈夐€変腑鐨勫瓧绗?
-            let allChars = selectedSets.join('');
-            
-            // 鍒涘缓瀵嗙爜鏁扮粍
+            if (selectedSets.length === 0) { alert('Please select at least one character type'); return; }
+            const allChars = selectedSets.join('');
             const passwordArray = [];
-            
-            // 纭繚姣忕閫変腑绫诲瀷鑷冲皯鍑虹幇涓€娆?
-            selectedSets.forEach(set => {
-                const randomIndex = Math.floor(Math.random() * set.length);
-                passwordArray.push(set[randomIndex]);
-            });
-            
-            // 濉厖鍓╀綑浣嶇疆
-            for (let i = selectedSets.length; i < length; i++) {
-                const randomIndex = Math.floor(Math.random() * allChars.length);
-                passwordArray.push(allChars[randomIndex]);
-            }
-            
-            // 鎵撲贡椤哄簭
-            const shuffledPassword = shuffleArray(passwordArray).join('');
-            
-            // 鏇存柊瀵嗙爜骞舵樉绀猴紙榛樿闅愯棌锛?
-            currentPassword = shuffledPassword;
+            selectedSets.forEach(set => { passwordArray.push(set[Math.floor(Math.random() * set.length)]); });
+            for (let i = selectedSets.length; i < length; i++) { passwordArray.push(allChars[Math.floor(Math.random() * allChars.length)]); }
+            currentPassword = shuffleArray(passwordArray).join('');
             isPasswordVisible = false;
             updatePasswordDisplay();
         }
-
-        // 鏇存柊瀵嗙爜鏄剧ず
         function updatePasswordDisplay() {
-            if (isPasswordVisible) {
-                passwordOutput.textContent = currentPassword;
-            } else {
-                passwordOutput.textContent = '鈼?.repeat(currentPassword.length);
-            }
+            passwordOutput.textContent = isPasswordVisible ? currentPassword : '*'.repeat(currentPassword.length);
         }
-
-        // 鍒囨崲瀵嗙爜鍙鎬?
-        function togglePasswordVisibility() {
-            isPasswordVisible = !isPasswordVisible;
-            updatePasswordDisplay();
-        }
-
-        // 澶嶅埗瀵嗙爜鍒板壀璐存澘
+        function togglePasswordVisibility() { isPasswordVisible = !isPasswordVisible; updatePasswordDisplay(); }
         async function copyPassword() {
-            if (!currentPassword) {
-                alert('璇峰厛鐢熸垚瀵嗙爜');
-                return;
-            }
-
+            if (!currentPassword) { alert('Please generate a password first'); return; }
             try {
                 await navigator.clipboard.writeText(currentPassword);
-                // 鏄剧ず澶嶅埗鎴愬姛鎻愮ず
                 copyHint.classList.add('show');
-                setTimeout(() => {
-                    copyHint.classList.remove('show');
-                }, 2000);
-            } catch (err) {
-                // 闄嶇骇鏂规锛氬垱寤轰复鏃惰緭鍏ユ
+                setTimeout(() => { copyHint.classList.remove('show'); }, 2000);
+            } catch {
                 const tempInput = document.createElement('input');
                 tempInput.value = currentPassword;
                 document.body.appendChild(tempInput);
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                
                 copyHint.classList.add('show');
-                setTimeout(() => {
-                    copyHint.classList.remove('show');
-                }, 2000);
+                setTimeout(() => { copyHint.classList.remove('show'); }, 2000);
             }
         }
-
-        // 缁戝畾浜嬩欢
         generateBtn.addEventListener('click', generatePassword);
         copyBtn.addEventListener('click', copyPassword);
         eyeToggle.addEventListener('click', togglePasswordVisibility);
-
-        // 椤甸潰鍔犺浇鏃惰嚜鍔ㄧ敓鎴愰粯璁ゅ瘑鐮?
         window.addEventListener('DOMContentLoaded', generatePassword);
     </script>
 </body>
